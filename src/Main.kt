@@ -11,7 +11,7 @@ fun main() {
      */
 
     // Read the input file and pass it to RailroadBuilder
-    val input = File("input.txt")
+    val input = File("input/loop.txt")
     val railroad = RailroadBuilder.build(input)
 
     print(railroad)
@@ -19,6 +19,6 @@ fun main() {
     val entryCargoConfig = CargoEvaluator.evaluate(railroad)
 
     for (station in entryCargoConfig) {
-        println(station.value)
+        println("Possibility when entering ${station.key} are ${station.value}")
     }
 }
