@@ -42,15 +42,17 @@ object CargoEvaluator {
             // To evaluate what is unloads we start from everything it can collect from pred stations
             val newLeaveConfig = mutableSetOf<String>() // just getValue from map do not copy the set
             newLeaveConfig += entryConfigMap.getValue(station.id)
-            newLeaveConfig -= setOf(station.unload) // unload everything the station requires, not mutable
-            newLeaveConfig += setOf(station.load) // and then load what station provides, not mutable
+            newLeaveConfig -= station.unload // unload everything the station requires
+            newLeaveConfig += station.load // and then load what station provides
 
             // Check if fixpoint reached
             if (newLeaveConfig != leaveConfigMap.getValue(station.id)) {
                 leaveConfigMap[station.id] = newLeaveConfig // update out
                 // add succ of station to worklist to propagate new results
                 for (next in station.succ) {
-                    worklist.add(next) // TODO: here multiple add of same station possible
+                    if (!worklist.contains(next)) {
+                        worklist += next
+                    }
                 }
             }
         }
