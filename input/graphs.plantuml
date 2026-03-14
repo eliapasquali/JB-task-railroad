@@ -1,0 +1,132 @@
+# Direct
+@startuml
+left to right direction
+
+[*] --> Station1 : start
+Station1 --> Station2 : {20}
+Station1 : Unloads 10
+Station1 : Loads 20
+
+Station2 --> Station3 : {30}
+Station2 : Unloads 20
+Station2 : Loads 30
+
+Station3 : Unloads 30
+Station3 : Loads 40
+@enduml
+
+# Diamond
+@startuml
+left to right direction
+
+[*] --> Station1 : start
+Station1 --> Station2 : {20}
+Station1 --> Station3 : {20}
+Station1 : Unloads 10
+Station1 : Loads 20
+
+Station2 --> Station4 : {30}
+Station2 : Unloads 20
+Station2 : Loads 30
+
+Station3 --> Station4 : {20, 40}
+Station3 : Unloads 30
+Station3 : Loads 40
+
+Station4 : Unloads 30
+Station4 : Loads 50
+@enduml
+
+# Multi
+@startuml
+left to right direction
+
+[*] --> Station1 : start
+Station1 --> Station2 : {20}
+Station1 --> Station3 : {20}
+Station1 : Unloads 10
+Station1 : Loads 20
+
+Station2 --> Station4 : {30}
+Station2 --> Station5 : {30}
+Station2 : Unloads 20
+Station2 : Loads 30
+
+Station3 --> Station4 : {20, 40}
+Station3 --> Station5 : {20, 40}
+Station3 : Unloads 30
+Station3 : Loads 40
+
+Station4 --> Station6 : {20, 40}
+Station4 : Unloads 30
+Station4 : Loads 40
+
+Station5 --> Station6 : {20, 40, 50}
+Station5 : Unloads 30
+Station5 : Loads 50
+
+Station6 : Unloads 40
+Station6 : Loads 60
+@enduml
+
+# Loop
+@startuml
+left to right direction
+
+[*] --> Station1 : start
+Station1 --> Station2 : {20, 30, 40}
+Station1 --> Station3 : {20, 30, 40}
+Station1 : Unloads 10
+Station1 : Loads 20
+
+Station2 --> Station1 : {30, 40}
+Station2 --> Station4 : {30, 40}
+Station2 : Unloads 20
+Station2 : Loads 30
+
+Station3 --> Station2 : {20, 40}
+Station3 --> Station4 : {20, 40}
+Station3 : Unloads 30
+Station3 : Loads 40
+
+Station4 : Unloads 40
+Station4 : Loads 50
+@enduml
+
+# Complex double ending
+@startuml
+left to right direction
+
+[*] --> Station1 : start
+Station1 --> Station2 : {20, 30, 40}
+Station1 --> Station3 : {20, 30, 40}
+Station1 : Unloads 10
+Station1 : Loads 20
+
+Station2 --> Station1 : {30, 40}
+Station2 --> Station4 : {30, 40}
+Station2 --> Station5 : {30, 40}
+Station2 : Unloads 20
+Station2 : Loads 30
+
+Station3 --> Station2 : {20, 40}
+Station3 --> Station4 : {20, 40}
+Station3 : Unloads 30
+Station3 : Loads 40
+
+Station4 --> Station7 : {20, 30, 50}
+Station4 : Unloads 40
+Station4 : Loads 50
+
+Station5 --> Station5 : {30, 40, 50}
+Station5 --> Station6 : {30, 40, 50}
+Station5 : Unloads 10
+Station5 : Loads 50
+
+Station6 : Unloads 40
+Station6 : Loads 60
+
+Station7 : Unloads 50
+Station7 : Loads 70
+
+@enduml
