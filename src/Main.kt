@@ -11,7 +11,7 @@ fun main() {
      */
 
     // Read the input file and pass it to RailroadBuilder
-    val input = File("input/loop.txt")
+    val input = File("input/complex.txt")
     val railroad = RailroadBuilder.build(input)
 
     print(railroad)

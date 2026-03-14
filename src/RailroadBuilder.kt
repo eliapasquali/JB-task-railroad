@@ -21,7 +21,7 @@ object RailroadBuilder {
         val stationsLines = content.drop(1).take(stationNum)
         for (station in stationsLines) {
             val (id, unload, load) = station.split(" ")
-            stationMap[id.toInt()] = Station(id.toInt(), unload, load)
+            stationMap[id.toInt()] = Station(id.toInt(), unload.toInt(), load.toInt())
         }
 
         // Read and create track links

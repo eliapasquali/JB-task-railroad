@@ -5,8 +5,8 @@
 
 class Station(
     val id: Int,
-    val unload: String,
-    val load: String,
+    val unload: Int,
+    val load: Int,
 ) {
     val pred = mutableSetOf<Station>()
     val succ = mutableSetOf<Station>()
